@@ -263,6 +263,7 @@ function contact(c){
         </select></label>
       <label>제목 *<input name="subject" required></label>
       <label>내용 *<textarea name="body" required></textarea></label>
+      <label aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">웹사이트<input name="website" tabindex="-1" autocomplete="off"></label>
       <div class="notice" id="inquiry-notice" role="status"></div>
       <button class="submit" type="submit">문의 보내기</button>
     </form>
@@ -286,13 +287,42 @@ async function boot(){
   document.getElementById("app").innerHTML =
     home(C) + about(C) + books(C) + videos(C) + teach(C) + content(C) + quals(C) + contact(C);
   show(location.hash.replace("#","") || "home");
-  document.getElementById("inquiry").addEventListener("submit", ev => {
+  document.getElementById("inquiry").addEventListener("submit", async ev => {
     ev.preventDefault();
     const form = ev.target, notice = document.getElementById("inquiry-notice");
+    const button = form.querySelector("button.submit");
     if(!form.checkValidity()){ form.reportValidity(); return; }
-    notice.textContent = "문의 발송은 아직 연결 예정입니다. 입력하신 내용은 아직 전송되지 않았습니다.";
-    notice.classList.add("on");
-    notice.scrollIntoView({behavior:"smooth", block:"center"});
+    // 구글 Apps Script 웹앱 주소를 여기에 넣으면 문의가 스프레드시트에 쌓입니다.
+    const INQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyW1CvEgQXtAqFhVc6qii75Um9RE0Ewf1hb4C66INUB5F-p0_i3IndBBWvwNcyaeHln/exec';
+    if(!INQUIRY_ENDPOINT){
+      notice.textContent = "문의 발송은 아직 연결 예정입니다. 입력하신 내용은 아직 전송되지 않았습니다.";
+      notice.classList.add("on");
+      notice.scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form).entries());
+    button.disabled = true;
+    button.textContent = "보내는 중입니다…";
+    try{
+      const res = await fetch(INQUIRY_ENDPOINT, {
+        method: "POST",
+        headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify(data)
+      });
+      const result = await res.json().catch(() => null);
+      if(!res.ok || !result || !result.ok){
+        throw new Error((result && result.error) || "전송 실패");
+      }
+      form.reset();
+      notice.textContent = "문의가 접수됐습니다. 확인 후 회신드리겠습니다.";
+    }catch(e){
+      notice.textContent = "문의가 전송되지 않았습니다. 입력하신 내용은 그대로 두었으니, 잠시 뒤 다시 보내 주십시오.";
+    }finally{
+      button.disabled = false;
+      button.textContent = "문의 보내기";
+      notice.classList.add("on");
+      notice.scrollIntoView({behavior:"smooth", block:"center"});
+    }
   });
 }
 window.addEventListener("hashchange", () => show(location.hash.replace("#","") || "home"));
