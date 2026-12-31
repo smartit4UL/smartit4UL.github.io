@@ -20,7 +20,17 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+  font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;
+  transition:background-color .45s ease}
+/* 코너마다 아주 옅은 배경색 (전문가 느낌이 먼저, 색은 종이색에서 살짝만) */
+body[data-route="home"]{--bg:#f7f4ec}
+body[data-route="about"]{--bg:#f1f3e8}
+body[data-route="books"]{--bg:#f8f0e3}
+body[data-route="videos"]{--bg:#edf1ef}
+body[data-route="teach"]{--bg:#f4f1df}
+body[data-route="content"]{--bg:#f7efe9}
+body[data-route="quals"]{--bg:#ecefe7}
+body[data-route="contact"]{--bg:#f9f3e6}
 h1,h2,h3,.serif{font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;line-height:1.3}
 a{color:inherit}
 :focus-visible{outline:2.5px solid var(--amber);outline-offset:3px;border-radius:4px}
@@ -29,7 +39,9 @@ button,input,select,textarea{font:inherit}
 
 /* ---------- 안쪽 고정 상단 메뉴 ---------- */
 header{position:fixed;inset:0 0 auto 0;z-index:50;
-  background:rgba(236,231,218,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:rgba(236,231,218,.88);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line)}
 body[data-route="home"] header{display:none}
 .topbar{max-width:1240px;margin:0 auto;padding:0 28px;min-height:68px;
@@ -53,9 +65,12 @@ section.page.on{display:block;animation:page-in .5s ease both}
 @keyframes page-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .inner{max-width:1240px;margin:0 auto;padding:104px 28px 30px}
 .corner-num{color:var(--amber);font-weight:700;letter-spacing:.16em;font-size:14px;text-transform:uppercase}
-.corner-title{font-size:clamp(34px,4.4vw,50px);margin:10px 0 14px}
-.corner-intro{color:var(--muted);font-size:19px;max-width:44em;margin:0}
-.corner-rule{border:0;border-top:1px solid var(--line);margin:30px 0 40px}
+.corner-title{font-size:clamp(34px,4.4vw,50px);margin:12px 0 16px;text-wrap:balance;word-break:keep-all}
+.corner-intro{color:var(--muted);font-size:19px;max-width:60em;margin:0;text-wrap:balance;word-break:keep-all}
+.corner-rule{border:0;border-top:1px solid var(--line);margin:32px 0 40px}
+.inner h2,.inner h3,.inner h4{text-wrap:balance;word-break:keep-all}
+.inner p{text-wrap:balance;word-break:keep-all}
+.inner .chip,.inner .qual span{text-wrap:balance;word-break:keep-all}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:none}
 a.card,.link-card{position:relative;text-decoration:none;
   transition:border-color .25s ease,transform .25s ease}
@@ -78,8 +93,9 @@ a.card:hover,.link-card:hover{border-color:var(--amber);transform:translateY(-4p
 .grid{display:grid;gap:20px}
 .g2{grid-template-columns:repeat(2,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
-.sec-title{font-size:26px;margin:48px 0 20px}
-.sec-title:first-of-type{margin-top:0}
+.sec-title{font-size:26px;margin:64px 0 28px}
+#page-about .corner-rule{margin-bottom:18px}
+.caption-note + .sec-title{margin-top:36px}
 .rows{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:190px 1fr;gap:26px;padding:22px 2px;border-bottom:1px solid var(--line)}
 .row .when{color:var(--amber);font-weight:700}
@@ -156,11 +172,6 @@ body:not([data-route="home"]) footer{display:block}
 .door-cap{position:absolute;left:26px;bottom:22px;color:var(--cream);z-index:2;
   text-shadow:0 1px 10px rgba(35,32,27,.75),0 1px 3px rgba(35,32,27,.8)}
 .door-cap b{display:block;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:23px;line-height:1.35}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;
-  border-top:1px solid var(--line);padding-top:30px}
-.stat{border-left:1px solid var(--line);padding-left:20px}
-.stat b{display:block;font-weight:900;font-size:clamp(26px,2.6vw,36px);color:var(--olive-deep);line-height:1.25}
-.stat span{color:var(--muted);font-size:14.5px}
 
 /* ---------- 책 ---------- */
 .book-card{display:grid;grid-template-columns:152px 1fr;gap:26px;align-items:start}
@@ -214,7 +225,7 @@ body:not([data-route="home"]) footer{display:block}
   min-height:54px;padding:10px 14px;background:var(--card);border:1px solid var(--line);
   border-radius:6px;font-weight:700;font-size:16.5px}
 .caption-note{border-left:3px solid var(--amber-soft);padding:4px 0 4px 16px;color:var(--muted);
-  font-size:15px;margin:0 0 8px}
+  font-size:15px;margin:0}
 
 /* ---------- 자격 · 문의 ---------- */
 .qc-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:52px;align-items:start}
@@ -247,7 +258,7 @@ button.submit:disabled{opacity:.6;cursor:wait}
   .brand span{font-size:12.5px}
   #menu{width:100%;justify-content:space-between;gap:8px}
   #menu a{font-size:16px;padding:9px 0 7px}
-  .inner{padding:122px 18px 24px}
+  .inner{padding:126px 18px 24px}
   .g2,.g3{grid-template-columns:1fr}
   .row{grid-template-columns:1fr;gap:4px}
   .book-card{grid-template-columns:112px 1fr;gap:18px}
@@ -274,7 +285,6 @@ button.submit:disabled{opacity:.6;cursor:wait}
   .home-book{padding:16px 12px 12px;min-height:132px}
   .home-book h3{font-size:15.5px}
   .door-art{justify-self:stretch;width:100%;aspect-ratio:4/3}
-  .stats{grid-template-columns:repeat(2,1fr);gap:24px 18px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -371,9 +381,6 @@ function home(c){
         <figcaption class="door-cap"><b>${esc(v.archCaption)}</b></figcaption>
       </figure>
     </div>
-    <div class="stats">${v.stats.map(s =>
-      `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("")}
-    </div>
   </div></section>`;
 }
 
@@ -412,7 +419,7 @@ function bookCover(c, b, i){
 function books(c){
   const v = c.books;
   return `<section class="page" id="page-books"><div class="inner">
-    ${cornerHead("02","Books","책 세 권",v.intro)}
+    ${cornerHead("02","Books","책",v.intro)}
     <div class="grid g2">${v.items.map((b,i) => `
       <a class="card book-card" href="#books/${i}">
         <div class="cover-col">${bookCover(c,b,i)}
