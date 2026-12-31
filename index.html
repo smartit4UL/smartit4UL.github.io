@@ -7,7 +7,8 @@
 <meta name="description" content="시니어 AI 강사 · 작가 Jay의 포트폴리오. 배우고, 만들고, 나눕니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
   --bg:#f7f4ec; --paper:#ece7da; --cream:#fffdf8; --card:#fffefb;
@@ -18,9 +19,9 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  font-size:18px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
-h1,h2,h3,.serif{font-family:"Noto Serif KR",Georgia,serif;font-weight:900;line-height:1.3}
+  font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,.serif{font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;line-height:1.3}
 a{color:inherit}
 :focus-visible{outline:2.5px solid var(--amber);outline-offset:3px;border-radius:4px}
 button,input,select,textarea{font:inherit}
@@ -34,10 +35,10 @@ body[data-route="home"] header{display:none}
 .topbar{max-width:1240px;margin:0 auto;padding:0 28px;min-height:68px;
   display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;margin-right:auto;min-height:44px}
-.brand b{font-family:"Noto Serif KR",Georgia,serif;font-weight:900;font-size:21px;white-space:nowrap}
+.brand b{font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:21px;white-space:nowrap}
 .brand span{color:var(--muted);font-size:13.5px;white-space:nowrap}
 #menu{display:flex;gap:22px}
-#menu a{position:relative;text-decoration:none;color:var(--muted);font-size:16.5px;padding:10px 1px 12px;
+#menu a{position:relative;text-decoration:none;color:var(--muted);font-size:16px;padding:10px 1px 12px;
   white-space:nowrap;transform-origin:center bottom;
   transition:transform .18s ease,color .18s ease,text-shadow .18s ease}
 #menu a:hover,#menu a:focus-visible{color:var(--ink);font-weight:900;
@@ -107,11 +108,11 @@ body:not([data-route="home"]) footer{display:block}
 .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(40px,5vw,76px);
   align-items:center;padding:clamp(36px,5vh,64px) 0 44px}
 .kicker{color:var(--amber);font-weight:700;letter-spacing:.14em;font-size:14.5px}
-.hero h1{font-size:clamp(54px,6.2vw,88px);line-height:1.16;margin:16px 0 24px}
+.hero h1{font-size:64px;line-height:1.22;margin:16px 0 24px;letter-spacing:-.01em}
 .hero h1 .last{color:inherit;background:none}
-.hero .sub{color:var(--muted);font-size:18.5px;max-width:32em;margin:0}
-.enter-row{display:flex;align-items:center;gap:16px;flex-wrap:nowrap;width:100%;margin-top:34px}
-.enter{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;flex:1 1 0;max-width:196px;white-space:nowrap;
+.hero .sub{color:var(--muted);font-size:17px;line-height:1.7;max-width:32em;margin:0}
+.enter-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;margin-top:34px}
+.enter{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;width:100%;white-space:nowrap;
   background:linear-gradient(180deg,#4a5a38,var(--olive-deep) 55%,#26331b);color:var(--cream);
   text-decoration:none;font-weight:700;font-size:17.5px;padding:14px 34px;border-radius:12px;
   border:1px solid rgba(38,51,27,.65);
@@ -131,7 +132,6 @@ body:not([data-route="home"]) footer{display:block}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(160,140,100,.18),
     0 5px 0 rgba(160,140,100,.45),0 12px 22px rgba(44,56,32,.16)}
 .enter.secondary:hover{background:linear-gradient(180deg,#ffffff,#f7efdd)}
-.enter-hint{color:var(--muted);font-size:14.5px;margin-left:auto;text-align:right;white-space:nowrap}
 .home-books{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
 .home-book{position:relative;display:block;text-decoration:none;min-height:148px;
   background:linear-gradient(180deg,rgba(255,255,252,.96),rgba(250,245,232,.88));
@@ -155,7 +155,7 @@ body:not([data-route="home"]) footer{display:block}
 .door-art img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .door-cap{position:absolute;left:26px;bottom:22px;color:var(--cream);z-index:2;
   text-shadow:0 1px 10px rgba(35,32,27,.75),0 1px 3px rgba(35,32,27,.8)}
-.door-cap b{display:block;font-family:"Noto Serif KR",Georgia,serif;font-weight:900;font-size:23px;line-height:1.35}
+.door-cap b{display:block;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:23px;line-height:1.35}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;
   border-top:1px solid var(--line);padding-top:30px}
 .stat{border-left:1px solid var(--line);padding-left:20px}
@@ -169,7 +169,7 @@ body:not([data-route="home"]) footer{display:block}
   box-shadow:inset 4px 0 0 rgba(35,32,27,.18),0 6px 16px rgba(44,56,32,.16)}
 .book-cover img{width:100%;height:100%;display:block;object-fit:cover}
 .book-cover .bc-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
-.book-cover .bc-title{font-family:"Noto Serif KR",Georgia,serif;font-weight:900;
+.book-cover .bc-title{font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;
   font-size:21px;line-height:1.45;margin-top:14px}
 .book-cover .bc-line{width:34px;height:2px;background:var(--amber-soft);margin:auto 0 12px}
 .book-cover .bc-author{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
@@ -205,7 +205,7 @@ body:not([data-route="home"]) footer{display:block}
 .video-card h3{font-size:25px;margin-top:12px}
 .video-sub{display:grid;gap:14px;align-content:start}
 .video-sub .mini{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--cream)}
-.video-sub .mini h4{margin:4px 0 4px;font-size:17px;font-family:"Noto Serif KR",Georgia,serif;font-weight:900}
+.video-sub .mini h4{margin:4px 0 4px;font-size:17px;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800}
 .video-sub .mini p{margin:0;color:var(--muted);font-size:15.5px}
 
 /* ---------- 교육 ---------- */
@@ -246,7 +246,7 @@ button.submit:disabled{opacity:.6;cursor:wait}
   .brand{width:100%;min-height:38px}
   .brand span{font-size:12.5px}
   #menu{width:100%;justify-content:space-between;gap:8px}
-  #menu a{font-size:15px;padding:9px 0 7px}
+  #menu a{font-size:16px;padding:9px 0 7px}
   .inner{padding:122px 18px 24px}
   .g2,.g3{grid-template-columns:1fr}
   .row{grid-template-columns:1fr;gap:4px}
@@ -267,10 +267,9 @@ button.submit:disabled{opacity:.6;cursor:wait}
   .masthead{grid-template-columns:1fr auto;padding-top:22px}
   .masthead .mid{display:none}
   .hero{grid-template-columns:1fr;gap:38px;padding-top:34px}
-  .hero h1{font-size:clamp(46px,13vw,64px)}
-  .enter-row{flex-direction:column;align-items:stretch;gap:12px}
-  .enter{width:100%;max-width:none}
-  .enter-hint{text-align:center;margin-left:0;white-space:normal}
+  .hero h1{font-size:40px}
+  .enter-row{gap:8px}
+  .enter{width:100%;padding:12px 6px;font-size:15.5px}
   .home-books{gap:8px;margin-top:34px}
   .home-book{padding:16px 12px 12px;min-height:132px}
   .home-book h3{font-size:15.5px}
@@ -358,7 +357,6 @@ function home(c){
         <div class="enter-row">
           <a class="enter" href="#about">들어가기</a>
           <a class="enter secondary" href="#contact">강의 문의하기</a>
-          <span class="enter-hint">${esc(v.enterHint)}</span>
         </div>
         <div class="home-books">${c.books.items.map((b,i) => `
           <a class="home-book" href="#books/${i}">
