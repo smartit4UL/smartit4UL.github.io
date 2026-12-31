@@ -1,12 +1,10 @@
-# Decap CMS 설정 — /admin에서 content.json을 수정·발행하면 GitHub에 커밋됩니다.
-# 인증: GitHub 백엔드는 OAuth 중계 서버가 필요합니다. README의 "Decap 인증" 순서를
-# 마친 뒤 아래 base_url 주석을 풀고 본인 인증 서버 주소로 바꾸십시오.
+# Sveltia CMS 설정 — /admin에서 content.json을 수정·발행하면 GitHub에 커밋됩니다.
+# 인증: 로그인 화면의 "Sign In with Token"으로 본인 GitHub 토큰을 넣어 로그인합니다.
+# OAuth 앱이나 인증 중계 서버는 필요 없습니다. 토큰은 이 브라우저에만 저장됩니다.
 backend:
   name: github
   repo: smartit4UL/smartit4UL.github.io
   branch: main
-  # base_url: https://여기에-인증-서버-주소
-  # auth_endpoint: auth
 
 media_folder: images
 public_folder: images
