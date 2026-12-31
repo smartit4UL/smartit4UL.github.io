@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J's 포트폴리오</title>
+<meta name="description" content="시니어 AI 강사 · 작가 Jay의 포트폴리오. 배우고, 만들고, 나눕니다.">
+<style>
+:root{
+  --paper:#faf6ef; --paper2:#f3ecdd; --ink:#2b2620; --muted:#6f6455;
+  --olive:#5c6650; --olive-deep:#3f4a38; --amber:#c07f2e; --line:#ddd2bd;
+  --card:#fffdf8; --shadow:0 10px 30px rgba(80,64,40,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.65;font-size:16px}
+h1,h2,h3,.serif{font-family:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;line-height:1.3}
+a{color:var(--olive-deep)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* 상단 메뉴 */
+header{position:sticky;top:0;z-index:10;background:rgba(250,246,239,.94);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;min-height:56px;flex-wrap:wrap}
+.brand{font-family:"Noto Serif KR",Georgia,serif;font-weight:700;font-size:19px;
+  color:var(--ink);text-decoration:none;margin-right:auto}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{color:var(--muted);text-decoration:none;padding:6px 8px;font-size:15px}
+.nav nav a.active{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--amber)}
+section.page{display:none;padding:44px 0 72px}
+section.page.on{display:block}
+.kicker{letter-spacing:.14em;font-size:12px;color:var(--amber);font-weight:700;text-transform:uppercase}
+.lead{font-size:19px;color:var(--olive-deep)}
+.muted{color:var(--muted)}
+.rule{border:0;border-top:2px solid var(--ink);margin:14px 0 26px}
+/* 홈 */
+.masthead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.08em;color:var(--muted);padding-top:26px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:34px 0 10px}
+.hero h1{font-size:clamp(40px,6vw,64px);margin:10px 0 18px;white-space:pre-line}
+.hero .sub{font-size:17px;color:var(--muted);max-width:34em}
+.enter{display:inline-block;margin-top:22px;background:var(--olive-deep);color:#fff;
+  padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:700}
+.enter:hover{background:var(--olive)}
+.hint{margin-left:14px;color:var(--muted);font-size:14px}
+/* 문 상징 */
+.door{position:relative;margin:0 auto;width:min(340px,86vw);aspect-ratio:3/4.1;
+  border:3px solid var(--olive-deep);border-bottom:none;
+  border-radius:170px 170px 0 0;
+  background:radial-gradient(ellipse at 78% 30%,rgba(255,196,96,.85),rgba(255,196,96,0) 55%),
+             linear-gradient(105deg,#e9dfc9 0%,#f7efdb 55%,#efe3c8 100%);
+  box-shadow:var(--shadow);overflow:hidden}
+.door::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 49.4%,rgba(63,74,56,.55) 49.4%,rgba(63,74,56,.55) 50.6%,transparent 50.6%)}
+.door::after{content:"";position:absolute;right:44%;top:52%;width:12px;height:12px;border-radius:50%;
+  background:var(--amber);box-shadow:0 0 0 4px rgba(192,127,46,.25)}
+.door-cap{text-align:center;margin-top:14px}
+.door-cap b{font-family:"Noto Serif KR",Georgia,serif}
+.door-cap span{display:block;color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--line);margin-top:40px}
+.stat{padding:18px 14px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat b{font-family:"Noto Serif KR",Georgia,serif;font-size:24px;display:block}
+.stat span{color:var(--muted);font-size:13px}
+/* 카드·목록 */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:var(--shadow)}
+.card h3{margin:6px 0 8px;font-size:21px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--amber)}
+.card a.more{font-weight:700;text-decoration:none;border-bottom:2px solid var(--amber)}
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:18px 4px;border-bottom:1px solid var(--line)}
+.row .when{color:var(--amber);font-weight:700}
+.row h3{margin:0 0 6px;font-size:19px}
+.row p{margin:0;color:var(--muted)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 30px}
+.chip{background:var(--paper2);border:1px solid var(--line);border-radius:8px;
+  padding:14px;text-align:center;font-weight:600}
+.badge{display:inline-block;background:var(--paper2);color:var(--olive-deep);
+  border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+.spec{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.spec td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:top}
+.spec td:first-child{width:92px;color:var(--muted);font-weight:700}
+.quals{columns:2;column-gap:36px}
+.qual{break-inside:avoid;display:flex;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.qual .when{color:var(--amber);font-weight:700;min-width:64px}
+.qual small{display:block;color:var(--muted)}
+/* 문의 폼 */
+form{display:grid;gap:14px;max-width:640px}
+label{font-weight:700;font-size:14px}
+input,select,textarea{width:100%;margin-top:5px;padding:12px;border:1px solid var(--line);
+  border-radius:8px;background:#fff;font:inherit}
+textarea{min-height:150px;resize:vertical}
+button.submit{background:var(--olive-deep);color:#fff;border:0;border-radius:999px;
+  padding:14px 28px;font:inherit;font-weight:700;cursor:pointer;justify-self:start}
+.notice{display:none;background:var(--paper2);border:1px solid var(--amber);
+  border-radius:8px;padding:14px 16px}
+.notice.on{display:block}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;gap:26px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid var(--line)}
+  .g2,.g3{grid-template-columns:1fr}
+  .chips{grid-template-columns:repeat(2,1fr)}
+  .row{grid-template-columns:1fr;gap:4px}
+  .quals{columns:1}
+  .nav{gap:8px;padding:8px 0}
+  .brand{width:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#home" id="brand">J's 포트폴리오</a>
+  <nav id="menu" aria-label="주 메뉴"></nav>
+</div></header>
+
+<main class="wrap" id="app"><p class="muted" style="padding:40px 0">불러오는 중입니다…</p></main>
+
+<footer><div class="wrap"><span id="foot-brand">J's 포트폴리오</span> · 시니어 AI 강사 · 작가 Jay</div></footer>
+
+<script>
+const PAGES = [
+  ["home","홈"],["about","소개"],["books","책"],["videos","영상"],
+  ["teach","교육"],["content","콘텐츠"],["quals","자격"],["contact","문의"]
+];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const paras = s => String(s ?? "").split(/\n{2,}/).map(p => `<p>${esc(p)}</p>`).join("");
+let C = null;
+
+function menu(){
+  document.getElementById("menu").innerHTML =
+    PAGES.map(([id,label]) => `<a href="#${id}" data-page="${id}">${label}</a>`).join("");
+}
+function show(id){
+  if(!PAGES.some(p => p[0] === id)) id = "home";
+  document.querySelectorAll("section.page").forEach(s =>
+    s.classList.toggle("on", s.id === "page-" + id));
+  document.querySelectorAll("#menu a").forEach(a =>
+    a.classList.toggle("active", a.dataset.page === id));
+  window.scrollTo({top:0});
+}
+
+function home(c){
+  const v = c.cover;
+  return `<section class="page" id="page-home">
+    <div class="masthead"><span>${esc(v.mastheadLeft)}</span>
+      <span>${esc(v.mastheadMid)}</span><span>${esc(v.mastheadRight)}</span></div>
+    <div class="hero">
+      <div>
+        <div class="kicker">${esc(v.kicker)}</div>
+        <h1>${esc(v.title)}</h1>
+        <p class="sub">${esc(v.sub)}</p>
+        <a class="enter" href="#about">${esc(v.enterLabel)}</a>
+        <span class="hint">${esc(v.enterHint)}</span>
+      </div>
+      <div><div class="door" role="img" aria-label="${esc(v.archCaption)}"></div>
+        <div class="door-cap"><b>${esc(v.archCaption)}</b><span>${esc(v.archSub)}</span></div></div>
+    </div>
+    <div class="stats">${v.stats.map(s =>
+      `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("")}</div>
+  </section>`;
+}
+function about(c){
+  const v = c.about;
+  return `<section class="page" id="page-about">
+    <div class="kicker">소개</div><h2 class="serif" style="font-size:34px">${esc(v.intro)}</h2>
+    <p class="lead">${esc(v.lead)}</p><hr class="rule">
+    <div class="rows">${v.timeline.map(t =>
+      `<div class="row"><div class="when">${esc(t.when)}</div>
+       <div><h3>${esc(t.title)}</h3><p>${esc(t.body)}</p></div></div>`).join("")}</div>
+    <h3 class="serif" style="font-size:24px;margin-top:40px">${esc(v.principlesTitle)}</h3>
+    <div class="grid g3">${v.principles.map(p =>
+      `<div class="card"><div class="tag">${esc(p.tag)}</div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></div>`).join("")}</div>
+  </section>`;
+}
+function books(c){
+  const v = c.books;
+  return `<section class="page" id="page-books">
+    <div class="kicker">책</div><h2 class="serif" style="font-size:34px">책 세 권</h2>
+    <p class="lead">${esc(v.intro)}</p><hr class="rule">
+    <div class="grid g3">${v.items.map(b => `<article class="card">
+      <div class="tag">${esc(b.chipSub)}</div><h3>${esc(b.title)}</h3>
+      ${b.award ? `<p><span class="badge">${esc(b.award)}</span></p>` : ""}
+      <p><b>${esc(b.detailIntro)}</b></p>${paras(b.detailBody)}
+      <table class="spec">${b.specs.map(s =>
+        `<tr><td>${esc(s.k)}</td><td>${esc(s.v)}</td></tr>`).join("")}</table>
+      ${b.linkUrl ? `<p><a class="more" href="${esc(b.linkUrl)}" target="_blank" rel="noopener">${esc(b.linkLabel)}</a></p>` : ""}
+    </article>`).join("")}</div>
+    <p class="muted" style="margin-top:26px">${esc(v.footnote)}</p>
+  </section>`;
+}
+function videos(c){
+  const v = c.videos;
+  return `<section class="page" id="page-videos">
+    <div class="kicker">영상</div><h2 class="serif" style="font-size:34px">영상 작업</h2>
+    <p class="lead">${esc(v.intro)}</p><hr class="rule">
+    <div class="grid g3">${v.items.map(x => `<article class="card">
+      <span class="badge">${esc(x.badge)}</span><h3>${esc(x.title)}</h3>
+      <p>${esc(x.summary)}</p><p class="muted">${esc(x.detailLead)}</p>
+      ${x.cards.map(k => `<p><span class="tag">${esc(k.tag)}</span><br><b>${esc(k.title)}</b><br>${esc(k.body)}</p>`).join("")}
+      ${x.linkUrl ? `<p><a class="more" href="${esc(x.linkUrl)}" target="_blank" rel="noopener">영상 보기 →</a></p>` : ""}
+    </article>`).join("")}</div>
+  </section>`;
+}
+function teach(c){
+  const v = c.teach;
+  return `<section class="page" id="page-teach">
+    <div class="kicker">교육</div><h2 class="serif" style="font-size:34px">스마트폰으로 작품을 완성하는 수업</h2>
+    <p class="lead">${esc(v.intro)}</p>
+    <p class="muted">${esc(v.caption)}</p><hr class="rule">
+    <h3 class="serif" style="font-size:24px">${esc(v.topicsTitle)}</h3>
+    <div class="chips">${v.topics.map(t => `<div class="chip">${esc(t)}</div>`).join("")}</div>
+    <h3 class="serif" style="font-size:24px">${esc(v.rowsTitle)}</h3>
+    <div class="rows">${v.rows.map(r =>
+      `<div class="row"><div class="when">${esc(r.when)}</div>
+       <div><h3>${esc(r.title)}</h3><p>${esc(r.body)}</p></div></div>`).join("")}</div>
+    <h3 class="serif" style="font-size:24px;margin-top:40px">${esc(v.recentTitle)}</h3>
+    <div class="grid g2">${v.recent.map(r =>
+      `<div class="card"><div class="tag">${esc(r.tag)}</div><h3>${esc(r.title)}</h3><p>${esc(r.body)}</p></div>`).join("")}</div>
+  </section>`;
+}
+function content(c){
+  const v = c.content;
+  return `<section class="page" id="page-content">
+    <div class="kicker">콘텐츠</div><h2 class="serif" style="font-size:34px">${esc(v.lead)}</h2>
+    <p class="lead">${esc(v.intro)}</p><hr class="rule">
+    <div class="grid g2">${v.cards.map(x => `<article class="card">
+      <div class="tag">${esc(x.tag)}</div><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p>
+      ${x.linkUrl ? `<p><a class="more" href="${esc(x.linkUrl)}" target="_blank" rel="noopener">${esc(x.linkLabel)}</a></p>` : ""}
+    </article>`).join("")}</div>
+  </section>`;
+}
+function quals(c){
+  const v = c.contact;
+  const sorted = [...v.quals].sort((a,b) => String(b.when).localeCompare(String(a.when)));
+  return `<section class="page" id="page-quals">
+    <div class="kicker">자격</div><h2 class="serif" style="font-size:34px">${esc(v.qualsTitle)}</h2>
+    <hr class="rule">
+    <div class="quals">${sorted.map(q =>
+      `<div class="qual"><span class="when">${esc(q.when)}</span>
+       <span><b>${esc(q.title)}</b><small>${esc(q.body)}</small></span></div>`).join("")}</div>
+  </section>`;
+}
+function contact(c){
+  const v = c.contact;
+  return `<section class="page" id="page-contact">
+    <div class="kicker">문의</div><h2 class="serif" style="font-size:34px">강의 · 협업 문의</h2>
+    <p class="lead">${esc(v.intro)}</p><p class="muted">${esc(v.regionText)}</p><hr class="rule">
+    <form id="inquiry" novalidate>
+      <label>이름 / 기관명 *<input name="name" required autocomplete="name"></label>
+      <label>회신받을 이메일 *<input name="replyEmail" type="email" required autocomplete="email"></label>
+      <label>문의 종류 *
+        <select name="kind" required>
+          <option value="">선택해 주십시오</option>
+          <option>강의 문의</option><option>교육 보조·멘토 문의</option>
+          <option>책·영상 협업 문의</option><option>기타 문의</option>
+        </select></label>
+      <label>제목 *<input name="subject" required></label>
+      <label>내용 *<textarea name="body" required></textarea></label>
+      <div class="notice" id="inquiry-notice" role="status"></div>
+      <button class="submit" type="submit">문의 보내기</button>
+    </form>
+  </section>`;
+}
+
+async function boot(){
+  menu();
+  try{
+    const res = await fetch("content.json", {cache:"no-cache"});
+    if(!res.ok) throw new Error(res.status);
+    C = await res.json();
+  }catch(e){
+    document.getElementById("app").innerHTML =
+      `<p style="padding:40px 0">내용을 불러오지 못했습니다. 잠시 뒤 새로고침해 주십시오.</p>`;
+    return;
+  }
+  document.title = C.cover.brand;
+  document.getElementById("brand").textContent = C.cover.brand;
+  document.getElementById("foot-brand").textContent = C.cover.brand;
+  document.getElementById("app").innerHTML =
+    home(C) + about(C) + books(C) + videos(C) + teach(C) + content(C) + quals(C) + contact(C);
+  show(location.hash.replace("#","") || "home");
+  document.getElementById("inquiry").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const form = ev.target, notice = document.getElementById("inquiry-notice");
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    notice.textContent = "문의 발송은 아직 연결 예정입니다. 입력하신 내용은 아직 전송되지 않았습니다.";
+    notice.classList.add("on");
+    notice.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+}
+window.addEventListener("hashchange", () => show(location.hash.replace("#","") || "home"));
+boot();
+</script>
+</body>
+</html>

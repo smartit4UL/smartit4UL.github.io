@@ -1,0 +1,169 @@
+# Decap CMS 설정 — /admin에서 content.json을 수정·발행하면 GitHub에 커밋됩니다.
+# 인증: GitHub 백엔드는 OAuth 중계 서버가 필요합니다. README의 "Decap 인증" 순서를
+# 마친 뒤 아래 base_url 주석을 풀고 본인 인증 서버 주소로 바꾸십시오.
+backend:
+  name: github
+  repo: smartit4UL/smartit4UL.github.io
+  branch: main
+  # base_url: https://여기에-인증-서버-주소
+  # auth_endpoint: auth
+
+media_folder: images
+public_folder: images
+locale: ko
+site_url: https://smartit4ul.github.io
+
+collections:
+  - name: portfolio
+    label: 포트폴리오 내용
+    files:
+      - name: content
+        label: 전체 내용 (content.json)
+        file: content.json
+        format: json
+        fields:
+          - label: 홈
+            name: cover
+            widget: object
+            fields:
+              - {label: 이름, name: brand, widget: string}
+              - {label: 상단 왼쪽, name: mastheadLeft, widget: string}
+              - {label: 상단 가운데, name: mastheadMid, widget: string}
+              - {label: 상단 오른쪽, name: mastheadRight, widget: string}
+              - {label: 작은 제목, name: kicker, widget: string}
+              - {label: 큰 제목, name: title, widget: text}
+              - {label: 소개 문장, name: sub, widget: text}
+              - {label: 들어가기 버튼, name: enterLabel, widget: string}
+              - {label: 버튼 옆 안내, name: enterHint, widget: string}
+              - {label: 문 그림 제목, name: archCaption, widget: string}
+              - {label: 문 그림 설명, name: archSub, widget: string}
+              - label: 실적 띠
+                name: stats
+                widget: list
+                fields:
+                  - {label: 값, name: value, widget: string}
+                  - {label: 설명, name: label, widget: string}
+          - label: 소개
+            name: about
+            widget: object
+            fields:
+              - {label: 첫 문장, name: intro, widget: text}
+              - {label: 리드 문장, name: lead, widget: text}
+              - label: 이력
+                name: timeline
+                widget: list
+                fields:
+                  - {label: 시기, name: when, widget: string}
+                  - {label: 제목, name: title, widget: string}
+                  - {label: 내용, name: body, widget: text}
+              - {label: 원칙 제목, name: principlesTitle, widget: string}
+              - label: 원칙
+                name: principles
+                widget: list
+                fields:
+                  - {label: 순서, name: tag, widget: string}
+                  - {label: 제목, name: title, widget: string}
+                  - {label: 내용, name: body, widget: text}
+          - label: 책
+            name: books
+            widget: object
+            fields:
+              - {label: 소개, name: intro, widget: text}
+              - {label: 아래 안내, name: footnote, widget: text}
+              - label: 책 목록
+                name: items
+                widget: list
+                fields:
+                  - {label: 제목, name: title, widget: string}
+                  - {label: 작은 설명, name: chipSub, widget: string}
+                  - {label: 요약, name: summary, widget: text}
+                  - {label: 상세 첫 문장, name: detailIntro, widget: text}
+                  - {label: 상세 본문, name: detailBody, widget: text}
+                  - {label: 출간 정보, name: meta, widget: string}
+                  - {label: 수상, name: award, widget: string, required: false}
+                  - {label: 링크 글자, name: linkLabel, widget: string, required: false}
+                  - {label: 링크 주소, name: linkUrl, widget: string, required: false}
+                  - label: 사양표
+                    name: specs
+                    widget: list
+                    fields:
+                      - {label: 항목, name: k, widget: string}
+                      - {label: 값, name: v, widget: string}
+          - label: 영상
+            name: videos
+            widget: object
+            fields:
+              - {label: 소개, name: intro, widget: text}
+              - label: 영상 목록
+                name: items
+                widget: list
+                fields:
+                  - {label: 제목, name: title, widget: string}
+                  - {label: 배지, name: badge, widget: string}
+                  - {label: 요약, name: summary, widget: text}
+                  - {label: 상세 첫 문장, name: detailIntro, widget: text}
+                  - {label: 상세 본문, name: detailLead, widget: text}
+                  - {label: 영상 주소 (완성 후 입력), name: linkUrl, widget: string, required: false}
+                  - label: 설명 카드
+                    name: cards
+                    widget: list
+                    fields:
+                      - {label: 구분, name: tag, widget: string}
+                      - {label: 제목, name: title, widget: string}
+                      - {label: 내용, name: body, widget: text}
+          - label: 교육
+            name: teach
+            widget: object
+            fields:
+              - {label: 소개, name: intro, widget: text}
+              - {label: 사진 설명, name: caption, widget: string}
+              - {label: 주제 제목, name: topicsTitle, widget: string}
+              - label: 가르치는 주제
+                name: topics
+                widget: list
+                field: {label: 주제, name: topic, widget: string}
+              - {label: 활동 제목, name: rowsTitle, widget: string}
+              - label: 교육 활동
+                name: rows
+                widget: list
+                fields:
+                  - {label: 시기, name: when, widget: string}
+                  - {label: 제목, name: title, widget: string}
+                  - {label: 내용, name: body, widget: text}
+              - {label: 최근 강의 제목, name: recentTitle, widget: string}
+              - label: 최근 강의
+                name: recent
+                widget: list
+                fields:
+                  - {label: 날짜·장소, name: tag, widget: string}
+                  - {label: 제목, name: title, widget: string}
+                  - {label: 내용, name: body, widget: text}
+          - label: 콘텐츠
+            name: content
+            widget: object
+            fields:
+              - {label: 큰 문장, name: lead, widget: text}
+              - {label: 소개, name: intro, widget: text}
+              - label: 카드 목록
+                name: cards
+                widget: list
+                fields:
+                  - {label: 구분, name: tag, widget: string}
+                  - {label: 제목, name: title, widget: string}
+                  - {label: 내용, name: body, widget: text}
+                  - {label: 링크 글자, name: linkLabel, widget: string, required: false}
+                  - {label: 링크 주소, name: linkUrl, widget: string, required: false}
+          - label: 자격·문의
+            name: contact
+            widget: object
+            fields:
+              - {label: 문의 안내, name: intro, widget: text}
+              - {label: 활동 지역, name: regionText, widget: text}
+              - {label: 자격 제목, name: qualsTitle, widget: string}
+              - label: 자격 목록 (연·월 최신순으로 자동 정렬)
+                name: quals
+                widget: list
+                fields:
+                  - {label: 연·월, name: when, widget: string}
+                  - {label: 자격 이름, name: title, widget: string}
+                  - {label: 발급 기관, name: body, widget: string}
