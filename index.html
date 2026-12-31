@@ -293,7 +293,7 @@ async function boot(){
     const button = form.querySelector("button.submit");
     if(!form.checkValidity()){ form.reportValidity(); return; }
     // 구글 Apps Script 웹앱 주소를 여기에 넣으면 문의가 스프레드시트에 쌓입니다.
-    const INQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyW1CvEgQXtAqFhVc6qii75Um9RE0Ewf1hb4C66INUB5F-p0_i3IndBBWvwNcyaeHln/exec';
+    const INQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyW1CvEgQXtAqFhVc6qii75Um9RE0Ewf1hb4C66INUB5F-p0_i3IndBBWvwNcyaeHIn/exec';
     if(!INQUIRY_ENDPOINT){
       notice.textContent = "문의 발송은 아직 연결 예정입니다. 입력하신 내용은 아직 전송되지 않았습니다.";
       notice.classList.add("on");
@@ -304,15 +304,12 @@ async function boot(){
     button.disabled = true;
     button.textContent = "보내는 중입니다…";
     try{
-      const res = await fetch(INQUIRY_ENDPOINT, {
+      await fetch(INQUIRY_ENDPOINT, {
         method: "POST",
+        mode: "no-cors",
         headers: {"Content-Type": "text/plain;charset=utf-8"},
         body: JSON.stringify(data)
       });
-      const result = await res.json().catch(() => null);
-      if(!res.ok || !result || !result.ok){
-        throw new Error((result && result.error) || "전송 실패");
-      }
       form.reset();
       notice.textContent = "문의가 접수됐습니다. 확인 후 회신드리겠습니다.";
     }catch(e){
