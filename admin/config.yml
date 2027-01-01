@@ -100,7 +100,7 @@ collections:
                   - {label: 제목, name: title, widget: string}
                   - {label: 배지, name: badge, widget: string}
                   - {label: 요약, name: summary, widget: text}
-                  - {label: 상세 첫 문장, name: detailIntro, widget: text}
+                  - {label: 상세 첫 문장 (비워도 됨), name: detailIntro, widget: text, required: false}
                   - {label: 상세 본문, name: detailLead, widget: text}
                   - {label: 유튜브 주소 (재생 영상 · 비우면 재생 없음), name: linkUrl, widget: string, required: false}
                   - {label: 사진 (수상 장면 등), name: image, widget: image, required: false}
@@ -201,12 +201,15 @@ collections:
               - label: 자격 묶음 (3개 영역)
                 name: qualGroups
                 widget: list
+                required: false
+                hint: 자격을 지울 때는 글자를 비우지 말고 해당 항목의 삭제(휴지통) 버튼으로 항목 자체를 지우세요.
                 fields:
-                  - {label: 묶음 이름, name: title, widget: string}
+                  - {label: 묶음 이름, name: title, widget: string, required: false}
                   - label: 자격 목록
                     name: items
                     widget: list
+                    required: false
                     fields:
-                      - {label: 연·월, name: when, widget: string}
-                      - {label: 자격 이름, name: title, widget: string}
-                      - {label: 발급 기관, name: body, widget: string}
+                      - {label: 연·월, name: when, widget: string, required: false}
+                      - {label: 자격 이름, name: title, widget: string, required: false}
+                      - {label: 발급 기관, name: body, widget: string, required: false}

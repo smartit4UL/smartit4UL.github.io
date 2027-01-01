@@ -835,7 +835,7 @@ function qualsContact(c){
       <div class="qual-col">
         <h3 class="sec-title serif" style="margin-top:0">${esc(v.qualsTitle)}</h3>
         ${groups.map(g => `<div class="qual-group">${g.title ? `<h4>${esc(g.title)}</h4>` : ""}
-          <div>${(g.items||[]).map(q =>
+          <div>${(g.items||[]).filter(q => q && (q.when || q.title || q.body)).map(q =>
             `<div class="qual"><span class="when">${esc(q.when)}</span>
              <span><b>${esc(q.title)}</b><small>${esc(q.body)}</small></span></div>`).join("")}
           </div></div>`).join("")}
