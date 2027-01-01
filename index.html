@@ -223,7 +223,15 @@ body:not([data-route="home"]) footer{display:block}
 .back-link:hover .pn-tri{color:var(--olive-deep);transform:translateX(-4px)}
 
 /* ---------- 영상 ---------- */
-.video-card{display:grid;grid-template-columns:.92fr 1.08fr;gap:36px;margin-bottom:20px}
+.video-card{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-bottom:20px;min-height:620px;align-items:stretch}
+.video-card>div{display:flex;flex-direction:column;min-height:0}
+.video-card .video-sub{display:flex;flex-direction:column;gap:14px}
+.video-card .video-embed{margin-top:auto}
+.video-card .video-photo{margin-top:auto}
+.video-card:not(.has-video-photo) .video-sub{padding-bottom:28.25px}
+.video-card:not(.has-video-photo) .video-sub .mini{flex:1 1 0}
+.video-card .video-sub>p{min-height:56.1px}
+.video-card .badge,.video-card .award-ribbon{align-self:flex-start}
 .badge{display:inline-block;color:var(--olive);border:1px solid var(--line);background:var(--paper);
   border-radius:999px;padding:2px 13px;font-size:13.5px;font-weight:700}
 .name-line{margin:8px 0 24px;color:var(--muted);font-size:15px;font-weight:700;letter-spacing:.02em}
@@ -232,7 +240,22 @@ body:not([data-route="home"]) footer{display:block}
   clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%,8px 50%);
   box-shadow:0 3px 8px rgba(31,71,124,.25)}
 .form-note{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;text-align:center}
-.video-photo{margin:18px 0 0;max-width:420px}.video-photo img{display:block;width:100%;border-radius:12px;border:1px solid var(--line)}.video-photo figcaption{margin-top:8px;color:var(--muted);font-size:13.5px}
+.video-photo{margin:0;width:100%}
+.video-photo-media{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--cream)}
+.video-photo-media img{display:block;width:100%;height:100%}
+.video-photo-bg{position:absolute;inset:0;object-fit:cover;object-position:center;filter:blur(18px) saturate(1.08);transform:scale(1.14)}
+.video-photo-fg{position:relative;z-index:1;object-fit:contain;object-position:center;
+  -webkit-mask-image:linear-gradient(90deg,transparent 10.5%,#000 14.5%,#000 85.5%,transparent 89.5%);
+  mask-image:linear-gradient(90deg,transparent 10.5%,#000 14.5%,#000 85.5%,transparent 89.5%)}
+.video-photo figcaption,.video-watch{margin-top:8px;color:var(--muted);font-family:inherit;font-size:13.5px;font-weight:400;line-height:1.5;letter-spacing:0}
+.video-embed{position:relative;margin-top:18px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#1d2417;border:1px solid var(--line)}
+.video-thumb,.video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-thumb{display:block;padding:0;background:#1d2417;color:#f3efe4;cursor:pointer}
+.video-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease,opacity .25s ease}
+.video-thumb:hover img,.video-thumb:focus-visible img{transform:scale(1.03);opacity:.92}
+.video-play{position:absolute;left:50%;top:50%;width:64px;height:64px;border-radius:50%;transform:translate(-50%,-50%);background:rgba(28,26,20,.72);border:1px solid rgba(255,255,255,.72);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.video-play::before{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.video-watch{display:inline-block;align-self:flex-start;text-decoration:underline;text-underline-offset:3px}
 .video-card h3{font-size:25px;margin-top:12px}
 .video-sub{display:grid;gap:14px;align-content:start}
 .video-sub .mini{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--cream)}
@@ -251,7 +274,13 @@ body:not([data-route="home"]) footer{display:block}
 .topic-group li{padding:3px 0;color:var(--muted);font-weight:700;word-break:keep-all}
 .topic-group li::marker{color:var(--amber)}
 
+.about-rows,.teach-rows{display:grid;grid-auto-rows:1fr}
 .teach-rows .row{min-height:172px;align-content:start;box-sizing:border-box}
+.class-videos{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;grid-auto-rows:1fr}
+.class-video{display:flex;flex-direction:column}
+.class-video h3{min-height:1.45em}
+.class-video .video-embed{margin-top:auto}
+.class-video .video-caption{margin-top:8px;color:var(--muted);font-family:inherit;font-size:13.5px;font-weight:400;line-height:1.5;letter-spacing:0}
 .gallery-intro{color:var(--muted);margin:-12px 0 24px}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .gallery-item{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -299,7 +328,7 @@ button.submit:disabled{opacity:.6;cursor:wait}
 .qr-box figcaption{color:var(--muted);font-size:14px}
 .qual-group{margin-top:28px}
 .qual-group:first-of-type{margin-top:6px}
-.qual-group h4{font-family:"Nanum Myeongjo",Georgia,serif;font-size:18px;margin:0 0 8px;color:var(--ink)}
+.qual-group h4{font-family:"Nanum Myeongjo",Georgia,serif;font-size:23px;font-weight:900;letter-spacing:-.01em;margin:0 0 12px;padding-bottom:10px;color:var(--ink);border-bottom:3px solid #7a4a12}
 .qr-box img{display:block;width:min(200px,62vw);height:auto}
 
 /* ---------- 휴대폰 ---------- */
@@ -312,7 +341,9 @@ button.submit:disabled{opacity:.6;cursor:wait}
   .inner{padding:126px 18px var(--page-bottom-gap)}
   .g2,.g3{grid-template-columns:1fr}
   .row{grid-template-columns:1fr;gap:4px}
+  .about-rows,.teach-rows{grid-auto-rows:auto}
   .teach-rows .row{min-height:0}
+  .class-videos{grid-template-columns:1fr;grid-auto-rows:auto}
   .gallery-grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .gallery-item figcaption{padding:10px 12px;font-size:13.5px}
   .lightbox{padding:16px}
@@ -322,7 +353,11 @@ button.submit:disabled{opacity:.6;cursor:wait}
   .book-cover .bc-title{font-size:16px}
   .book-detail{grid-template-columns:1fr;gap:32px}
   .book-detail .cover-col{width:min(240px,70vw)}
-  .video-card{grid-template-columns:1fr;gap:20px}
+  .video-card{grid-template-columns:1fr;gap:20px;min-height:0}
+  .video-card:not(.has-video-photo) .video-sub{padding-bottom:0}
+  .video-card:not(.has-video-photo) .video-sub .mini{flex:none}
+  .video-card .video-sub>p{min-height:0}
+  .video-play{width:56px;height:56px}.video-play::before{left:23px;top:17px}
   .chips{grid-template-columns:repeat(2,1fr)}
   .qc-grid{grid-template-columns:1fr;gap:44px}
   body[data-route="contact"] .contact-col{order:-1}
@@ -468,7 +503,7 @@ function about(c){
   const v = c.about;
   return `<section class="page" id="page-about"><div class="inner">
     ${cornerHead("01","About",v.intro,v.lead)}
-    <div class="rows" style="border-top:0">${v.timeline.map(t =>
+    <div class="rows about-rows" style="border-top:0">${v.timeline.map(t =>
       `<div class="row"><div class="when">${esc(t.when)}</div>
        <div><h3>${esc(t.title)}</h3><p>${esc(t.body)}</p></div></div>`).join("")}
     </div>
@@ -538,13 +573,43 @@ function bookDetail(c, b, i){
 }
 
 /* ---------- 영상 ---------- */
+function youtubeId(url){
+  const m = String(url || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{6,})/);
+  return m ? m[1] : "";
+}
+function videoEmbed(x){
+  const id = youtubeId(x.linkUrl);
+  if(!id) return "";
+  return `<div class="video-embed">
+    <button type="button" class="video-thumb" data-youtube-id="${esc(id)}" data-video-title="${esc(x.title)}" aria-label="${esc(x.title)} 재생">
+      <img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="${esc(x.title)} 영상 썸네일" loading="lazy">
+      <span class="video-play" aria-hidden="true"></span>
+    </button>
+  </div>
+  <a class="video-watch" href="${esc(x.linkUrl)}" target="_blank" rel="noopener">유튜브에서 보기</a>`;
+}
+function setupVideoEmbeds(){
+  document.querySelectorAll(".video-thumb").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.youtubeId;
+      if(!id) return;
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+      iframe.title = btn.dataset.videoTitle || "유튜브 영상";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      btn.replaceWith(iframe);
+      iframe.focus();
+    }, {once:true});
+  });
+}
 function videos(c){
   const v = c.videos;
   return `<section class="page" id="page-videos"><div class="inner">
     ${cornerHead("03","Videos","영상 작업",v.intro)}
     ${v.items.map(x => `
-    <article class="card video-card${x.linkUrl ? " link-card" : ""}">
-      ${x.linkUrl ? `<a class="stretched" href="${esc(x.linkUrl)}" target="_blank" rel="noopener" aria-label="${esc(x.title)} 영상 보기"></a>` : ""}
+    <article class="card video-card${x.image ? " has-video-photo" : ""}">
       <div>
         ${String(x.badge).includes("최우수상")
           ? `<span class="award-ribbon" aria-label="${esc(x.badge)}">${esc(x.badge)}</span>`
@@ -552,7 +617,7 @@ function videos(c){
         <h3>${esc(x.title)}</h3>
         <p>${esc(x.summary)}</p>
         ${x.detailIntro ? `<p class="muted">${esc(x.detailIntro)}</p>` : ""}
-        ${x.image ? `<figure class="video-photo"><img src="${esc(x.image)}" alt="${esc(x.imageCaption || x.title)}" loading="lazy">${x.imageCaption ? `<figcaption>${esc(x.imageCaption)}</figcaption>` : ""}</figure>` : ""}
+        ${videoEmbed(x)}
       </div>
       <div class="video-sub">
         <p style="margin:0">${esc(x.detailLead)}</p>
@@ -560,12 +625,29 @@ function videos(c){
           <span class="tag">${esc(k.tag)}</span>
           <h4>${esc(k.title)}</h4><p>${esc(k.body)}</p>
         </div>`).join("")}
+        ${x.image ? `<figure class="video-photo"><span class="video-photo-media"><img class="video-photo-bg" src="${esc(x.image)}" alt="" aria-hidden="true" loading="lazy"><img class="video-photo-fg" src="${esc(x.image)}" alt="${esc(x.imageCaption || x.title)}" loading="lazy"></span>${x.imageCaption ? `<figcaption>${esc(x.imageCaption)}</figcaption>` : ""}</figure>` : ""}
       </div>
     </article>`).join("")}
   </div></section>`;
 }
 
 /* ---------- 교육 ---------- */
+
+
+function classVideosSection(v){
+  const items = (v.classVideos || []).filter(x => x && youtubeId(x.linkUrl));
+  if(!items.length) return "";
+  return `<h3 class="sec-title serif">${esc(v.classVideosTitle || "수업 장면 영상")}</h3>
+    ${v.classVideosIntro ? `<p class="gallery-intro">${esc(v.classVideosIntro)}</p>` : ""}
+    <div class="class-videos">${items.map(x => `
+      <article class="card class-video">
+        ${x.tag ? `<div class="tag">${esc(x.tag)}</div>` : ""}
+        <h3>${esc(x.title)}</h3>
+        ${videoEmbed(x)}
+        ${x.caption ? `<p class="video-caption">${esc(x.caption)}</p>` : ""}
+      </article>`).join("")}
+    </div>`;
+}
 
 function gallerySection(v){
   const photos = (v.gallery || []).filter(ph => ph && ph.image);
@@ -632,7 +714,6 @@ function teach(c){
   const v = c.teach;
   return `<section class="page" id="page-teach"><div class="inner">
     ${cornerHead("04","Teaching","스마트폰으로 작품을 완성하는 수업",v.intro)}
-    <p class="caption-note">${esc(v.caption)}</p>
     <h3 class="sec-title serif">${esc(v.topicsTitle)}</h3>
     <div class="grid g3">${(v.topicGroups || []).map(g =>
       `<div class="card topic-group"><h3>${esc(g.title)}</h3><ul>${g.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}</div>
@@ -646,6 +727,7 @@ function teach(c){
       `<div class="card"><div class="tag">${esc(r.tag)}</div>
        <h3>${esc(r.title)}</h3><p>${esc(r.body)}</p></div>`).join("")}
     </div>
+    ${classVideosSection(v)}
     ${gallerySection(v)}
   </div></section>`;
 }
@@ -756,6 +838,7 @@ async function boot(){
     C.books.items.map((b,i) => bookDetail(C,b,i)).join("") +
     videos(C) + teach(C) + content(C) + qualsContact(C);
   setupLightbox();
+  setupVideoEmbeds();
   show(location.hash);
   document.getElementById("inquiry").addEventListener("submit", async ev => {
     ev.preventDefault();
