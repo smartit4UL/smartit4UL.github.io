@@ -364,12 +364,15 @@ body:not([data-route="home"]) footer{display:block}
 .lightbox .lb-next{right:20px;top:50%;transform:translateY(-50%)}
 
 /* ---------- 자격 · 문의 ---------- */
-.qc-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:52px;align-items:start}
+.qc-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:52px;align-items:stretch}
+/* 왼쪽 자격 열은 오른쪽(문의 카드+QR) 높이에 맞춰 늘어나고,
+   소분류 사이 간격이 남은 높이를 나눠 가져 아래선이 맞습니다. */
+.qual-col{display:flex;flex-direction:column}
 .qual{display:grid;grid-template-columns:98px 1fr;gap:16px;padding:10px 2px;
   border-bottom:1px solid var(--line);font-size:16px;align-items:baseline}
-.qual:first-of-type{border-top:1px solid var(--line)}
-.qual-group h4 + .qual{border-top:none}
-.qual .when{color:var(--amber);font-weight:700;font-size:15px}
+/* 소분류 제목 아래 첫 구분선은 제목의 진한 선 하나만 둡니다(얇은선 중복 금지) */
+.qual-group h4 + div .qual:first-child{border-top:none}
+.qual .when{color:#5f6f45;font-weight:700;font-size:15px}
 .qual b{font-weight:700}
 .qual small{color:var(--muted);font-size:14px;margin-left:8px}
 .form-card h3{font-size:24px;margin:0 0 8px}
@@ -390,9 +393,10 @@ button.submit:disabled{opacity:.6;cursor:wait}
 .contact-col{display:grid;gap:36px;align-content:start}
 .qr-box{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
 .qr-box figcaption{color:var(--muted);font-size:14px}
-.qual-group{margin-top:28px}
-.qual-group:first-of-type{margin-top:6px}
-.qual-group h4{font-family:"Nanum Myeongjo",Georgia,serif;font-size:23px;font-weight:900;letter-spacing:-.01em;margin:0 0 12px;padding-bottom:10px;color:var(--ink);border-bottom:3px solid #7a4a12}
+.qual-group{margin-top:0}
+.qual-group + .qual-group{margin-top:auto;padding-top:34px}
+/* 제목 아래 여백을 두지 않아 첫 행 높이가 다른 행과 같습니다 */
+.qual-group h4{font-family:"Nanum Myeongjo",Georgia,serif;font-size:23px;font-weight:900;letter-spacing:-.01em;margin:0;padding-bottom:10px;color:var(--ink);border-bottom:2px solid rgba(44,56,32,.48)}
 .qr-box img{display:block;width:min(200px,62vw);height:auto}
 
 /* ---------- 휴대폰 ---------- */
@@ -828,7 +832,7 @@ function qualsContact(c){
     <p class="name-line">${esc(v.author || "이재숙 · 시니어 AI 강사·작가")}</p>
     <hr class="corner-rule">
     <div class="qc-grid">
-      <div>
+      <div class="qual-col">
         <h3 class="sec-title serif" style="margin-top:0">${esc(v.qualsTitle)}</h3>
         ${groups.map(g => `<div class="qual-group">${g.title ? `<h4>${esc(g.title)}</h4>` : ""}
           <div>${(g.items||[]).map(q =>
