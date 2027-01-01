@@ -232,6 +232,7 @@ body:not([data-route="home"]) footer{display:block}
   clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%,8px 50%);
   box-shadow:0 3px 8px rgba(31,71,124,.25)}
 .form-note{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;text-align:center}
+.video-photo{margin:18px 0 0;max-width:420px}.video-photo img{display:block;width:100%;border-radius:12px;border:1px solid var(--line)}.video-photo figcaption{margin-top:8px;color:var(--muted);font-size:13.5px}
 .video-card h3{font-size:25px;margin-top:12px}
 .video-sub{display:grid;gap:14px;align-content:start}
 .video-sub .mini{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--cream)}
@@ -246,9 +247,29 @@ body:not([data-route="home"]) footer{display:block}
 .caption-note{border-left:3px solid var(--amber-soft);padding:4px 0 4px 16px;color:var(--muted);
   font-size:15px;margin:0}
 .topic-group h3{margin:0 0 14px;font-size:20px}
-.topic-group ul{margin:0;padding:0;list-style:none}
-.topic-group li{padding:9px 0;border-top:1px solid var(--line);color:var(--muted);font-weight:700;word-break:keep-all}
-.topic-group li:first-child{border-top:0;padding-top:0}
+.topic-group ul{margin:0;padding-left:1.15em;list-style:disc}
+.topic-group li{padding:3px 0;color:var(--muted);font-weight:700;word-break:keep-all}
+.topic-group li::marker{color:var(--amber)}
+
+.teach-rows .row{min-height:172px;align-content:start;box-sizing:border-box}
+.gallery-intro{color:var(--muted);margin:-12px 0 24px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery-item{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gallery-item button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.gallery-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .25s ease}
+.gallery-item button:hover img,.gallery-item button:focus-visible img{transform:scale(1.03)}
+.gallery-item figcaption{padding:12px 16px;color:var(--muted);font-size:14.5px;line-height:1.5}
+.lightbox{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  background:rgba(28,26,20,.92);padding:28px}
+.lightbox.on{display:flex}
+.lightbox figure{margin:0;max-width:min(1100px,92vw);text-align:center}
+.lightbox img{display:block;max-width:100%;max-height:82vh;margin:0 auto;border-radius:10px;object-fit:contain}
+.lightbox figcaption{color:#f3efe4;margin-top:14px;font-size:15.5px}
+.lightbox button{position:absolute;min-width:48px;min-height:48px;border:1px solid rgba(255,255,255,.45);
+  border-radius:999px;background:rgba(28,26,20,.55);color:#fff;font-size:22px;cursor:pointer}
+.lightbox .lb-close{top:20px;right:20px}
+.lightbox .lb-prev{left:20px;top:50%;transform:translateY(-50%)}
+.lightbox .lb-next{right:20px;top:50%;transform:translateY(-50%)}
 
 /* ---------- 자격 · 문의 ---------- */
 .qc-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:52px;align-items:start}
@@ -291,6 +312,11 @@ button.submit:disabled{opacity:.6;cursor:wait}
   .inner{padding:126px 18px var(--page-bottom-gap)}
   .g2,.g3{grid-template-columns:1fr}
   .row{grid-template-columns:1fr;gap:4px}
+  .teach-rows .row{min-height:0}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .gallery-item figcaption{padding:10px 12px;font-size:13.5px}
+  .lightbox{padding:16px}
+  .lightbox .lb-prev{left:8px}.lightbox .lb-next{right:8px}
   .book-card{grid-template-columns:112px 1fr;gap:18px}
   .book-cover{padding:14px 12px}
   .book-cover .bc-title{font-size:16px}
@@ -310,8 +336,8 @@ button.submit:disabled{opacity:.6;cursor:wait}
   .masthead .mid{display:none}
   .hero{grid-template-columns:1fr;gap:38px;padding-top:34px}
   .hero h1{font-size:40px}
-  .enter-row{gap:8px}
-  .enter{width:100%;padding:12px 6px;font-size:15.5px}
+  .enter-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .enter{width:100%;height:56px;min-height:56px;padding:12px 6px;font-size:15.5px}
   .home-books{gap:8px;margin-top:34px}
   .home-book{padding:16px 12px 12px;min-height:132px}
   .home-book h3{font-size:15.5px}
@@ -335,6 +361,13 @@ button.submit:disabled{opacity:.6;cursor:wait}
 <footer><div class="foot">
   <nav class="prev-next" id="foot-nav" aria-label="이전 다음 코너"></nav>
 </div></footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="교육 현장 사진 크게 보기">
+  <button type="button" class="lb-close" aria-label="닫기">×</button>
+  <button type="button" class="lb-prev" aria-label="이전 사진">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lb-next" aria-label="다음 사진">›</button>
+</div>
 
 <script>
 const INQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyW1CvEgQXtAqFhVc6qii75Um9RE0Ewf1hb4C66INUB5F-p0_i3IndBBWvwNcyaeHIn/exec';
@@ -435,7 +468,6 @@ function about(c){
   const v = c.about;
   return `<section class="page" id="page-about"><div class="inner">
     ${cornerHead("01","About",v.intro,v.lead)}
-    <p class="name-line">${esc(v.author || "이재숙 · 시니어 AI 강사·작가")}</p>
     <div class="rows" style="border-top:0">${v.timeline.map(t =>
       `<div class="row"><div class="when">${esc(t.when)}</div>
        <div><h3>${esc(t.title)}</h3><p>${esc(t.body)}</p></div></div>`).join("")}
@@ -520,6 +552,7 @@ function videos(c){
         <h3>${esc(x.title)}</h3>
         <p>${esc(x.summary)}</p>
         ${x.detailIntro ? `<p class="muted">${esc(x.detailIntro)}</p>` : ""}
+        ${x.image ? `<figure class="video-photo"><img src="${esc(x.image)}" alt="${esc(x.imageCaption || x.title)}" loading="lazy">${x.imageCaption ? `<figcaption>${esc(x.imageCaption)}</figcaption>` : ""}</figure>` : ""}
       </div>
       <div class="video-sub">
         <p style="margin:0">${esc(x.detailLead)}</p>
@@ -533,6 +566,68 @@ function videos(c){
 }
 
 /* ---------- 교육 ---------- */
+
+function gallerySection(v){
+  const photos = (v.gallery || []).filter(ph => ph && ph.image);
+  if(!photos.length) return "";
+  return `<h3 class="sec-title serif">${esc(v.galleryTitle || "교육 현장")}</h3>
+    ${v.galleryIntro ? `<p class="gallery-intro">${esc(v.galleryIntro)}</p>` : ""}
+    <div class="gallery-grid">${photos.map((ph,i) =>
+      `<figure class="gallery-item">
+         <button type="button" class="gallery-open" data-index="${i}"
+           data-src="${esc(ph.image)}" data-caption="${esc(ph.caption || "")}"
+           aria-label="${esc(ph.caption || "교육 현장 사진")} 크게 보기">
+           <img src="${esc(ph.image)}" alt="${esc(ph.caption || "교육 현장 사진")}" loading="lazy">
+         </button>
+         ${ph.caption ? `<figcaption>${esc(ph.caption)}</figcaption>` : ""}
+       </figure>`).join("")}
+    </div>`;
+}
+
+function setupLightbox(){
+  const box = document.getElementById("lightbox");
+  if(!box) return;
+  const img = box.querySelector("img"), cap = box.querySelector("figcaption");
+  let items = [], idx = 0, lastFocus = null;
+  function render(){
+    const it = items[idx]; if(!it) return;
+    img.src = it.dataset.src;
+    img.alt = it.dataset.caption || "교육 현장 사진";
+    cap.textContent = it.dataset.caption || "";
+    cap.style.display = it.dataset.caption ? "" : "none";
+    box.querySelector(".lb-prev").style.display = items.length > 1 ? "" : "none";
+    box.querySelector(".lb-next").style.display = items.length > 1 ? "" : "none";
+  }
+  function open(btn){
+    items = [...document.querySelectorAll(".gallery-open")];
+    idx = items.indexOf(btn); lastFocus = btn;
+    render(); box.classList.add("on");
+    document.body.style.overflow = "hidden";
+    box.querySelector(".lb-close").focus();
+  }
+  function close(){
+    box.classList.remove("on");
+    document.body.style.overflow = "";
+    img.removeAttribute("src");
+    if(lastFocus) lastFocus.focus();
+  }
+  function move(d){ idx = (idx + d + items.length) % items.length; render(); }
+  document.addEventListener("click", ev => {
+    const btn = ev.target.closest(".gallery-open");
+    if(btn){ open(btn); return; }
+    if(!box.classList.contains("on")) return;
+    if(ev.target === box || ev.target.closest(".lb-close")) close();
+    else if(ev.target.closest(".lb-prev")) move(-1);
+    else if(ev.target.closest(".lb-next")) move(1);
+  });
+  document.addEventListener("keydown", ev => {
+    if(!box.classList.contains("on")) return;
+    if(ev.key === "Escape") close();
+    else if(ev.key === "ArrowLeft") move(-1);
+    else if(ev.key === "ArrowRight") move(1);
+  });
+}
+
 function teach(c){
   const v = c.teach;
   return `<section class="page" id="page-teach"><div class="inner">
@@ -542,7 +637,7 @@ function teach(c){
     <div class="grid g3">${(v.topicGroups || []).map(g =>
       `<div class="card topic-group"><h3>${esc(g.title)}</h3><ul>${g.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}</div>
     <h3 class="sec-title serif">${esc(v.rowsTitle)}</h3>
-    <div class="rows">${v.rows.map(r =>
+    <div class="rows teach-rows">${v.rows.map(r =>
       `<div class="row"><div class="when">${esc(r.when)}</div>
        <div><h3>${esc(r.title)}</h3><p>${esc(r.body)}</p></div></div>`).join("")}
     </div>
@@ -551,6 +646,7 @@ function teach(c){
       `<div class="card"><div class="tag">${esc(r.tag)}</div>
        <h3>${esc(r.title)}</h3><p>${esc(r.body)}</p></div>`).join("")}
     </div>
+    ${gallerySection(v)}
   </div></section>`;
 }
 
@@ -659,6 +755,7 @@ async function boot(){
     home(C) + about(C) + books(C) +
     C.books.items.map((b,i) => bookDetail(C,b,i)).join("") +
     videos(C) + teach(C) + content(C) + qualsContact(C);
+  setupLightbox();
   show(location.hash);
   document.getElementById("inquiry").addEventListener("submit", async ev => {
     ev.preventDefault();

@@ -6,8 +6,9 @@ backend:
   repo: smartit4UL/smartit4UL.github.io
   branch: main
 
-media_folder: images
-public_folder: images
+# 교육 현장 앨범 사진은 images/teach 폴더에 저장됩니다.
+media_folder: images/teach
+public_folder: images/teach
 locale: ko
 site_url: https://smartit4ul.github.io
 
@@ -102,6 +103,8 @@ collections:
                   - {label: 상세 첫 문장, name: detailIntro, widget: text}
                   - {label: 상세 본문, name: detailLead, widget: text}
                   - {label: 영상 주소 (완성 후 입력), name: linkUrl, widget: string, required: false}
+                  - {label: 사진 (수상 장면 등), name: image, widget: image, required: false}
+                  - {label: 사진 설명, name: imageCaption, widget: string, required: false}
                   - label: 설명 카드
                     name: cards
                     widget: list
@@ -141,6 +144,16 @@ collections:
                   - {label: 날짜·장소, name: tag, widget: string}
                   - {label: 제목, name: title, widget: string}
                   - {label: 내용, name: body, widget: text}
+              - {label: 교육 현장 제목, name: galleryTitle, widget: string, required: false}
+              - {label: 교육 현장 안내, name: galleryIntro, widget: string, required: false}
+              - label: 교육 현장 앨범 (강의 사진 6~9장 권장)
+                name: gallery
+                widget: list
+                required: false
+                hint: 사진 추가를 눌러 강의 사진을 올리고 설명을 적으세요. 얼굴이 보이는 사진은 블러 처리한 뒤 올리세요. 사진이 없으면 교육 현장 영역은 방문자에게 보이지 않습니다.
+                fields:
+                  - {label: 사진, name: image, widget: image}
+                  - {label: 사진 설명, name: caption, widget: string, required: false}
           - label: 콘텐츠
             name: content
             widget: object
