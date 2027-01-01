@@ -116,10 +116,15 @@ collections:
               - {label: 소개, name: intro, widget: text}
               - {label: 사진 설명, name: caption, widget: string}
               - {label: 주제 제목, name: topicsTitle, widget: string}
-              - label: 가르치는 주제
-                name: topics
+              - label: 가르치는 주제 (3개 영역)
+                name: topicGroups
                 widget: list
-                field: {label: 주제, name: topic, widget: string}
+                fields:
+                  - {label: 영역, name: title, widget: string}
+                  - label: 주제 목록
+                    name: items
+                    widget: list
+                    field: {label: 주제, name: item, widget: string}
               - {label: 활동 제목, name: rowsTitle, widget: string}
               - label: 교육 활동
                 name: rows
@@ -155,13 +160,22 @@ collections:
             name: contact
             widget: object
             fields:
-              - {label: 문의 안내, name: intro, widget: text}
+              - {label: 헤드라인, name: title, widget: string}
+              - {label: 리드 문장, name: intro, widget: text}
+              - {label: 작성자, name: author, widget: string}
               - {label: 활동 지역, name: regionText, widget: text}
+              - {label: 폼 하단 안내, name: formNote, widget: string}
+              - {label: QR 캡션, name: qrCaption, widget: string}
               - {label: 자격 제목, name: qualsTitle, widget: string}
-              - label: 자격 목록 (연·월 최신순으로 자동 정렬)
-                name: quals
+              - label: 자격 묶음 (3개 영역)
+                name: qualGroups
                 widget: list
                 fields:
-                  - {label: 연·월, name: when, widget: string}
-                  - {label: 자격 이름, name: title, widget: string}
-                  - {label: 발급 기관, name: body, widget: string}
+                  - {label: 묶음 이름, name: title, widget: string}
+                  - label: 자격 목록
+                    name: items
+                    widget: list
+                    fields:
+                      - {label: 연·월, name: when, widget: string}
+                      - {label: 자격 이름, name: title, widget: string}
+                      - {label: 발급 기관, name: body, widget: string}
