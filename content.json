@@ -243,11 +243,21 @@
     "title": "「잡다한IT」 쇼츠"
    },
    {
-    "body": "직접 확인해 정리한 시니어 AI·IT 칼럼을 티스토리에 쌓아 갑니다.",
-    "linkLabel": "티스토리에서 글 읽어 보기 →",
-    "linkUrl": "https://smartit4u.tistory.com/56",
+    "body": "직접 확인해 정리한 시니어 AI·IT 칼럼과 여행 기록을 티스토리 두 채널에 쌓아 갑니다.",
+    "linkLabel": "티스토리 채널 보기",
+    "linkUrl": "https://smartit4u.tistory.com/",
     "tag": "티스토리 칼럼",
-    "title": "시니어 AI·IT 칼럼"
+    "title": "시니어 AI·IT 칼럼",
+    "links": [
+     {
+      "label": "시니어 AI·IT 칼럼",
+      "url": "https://smartit4u.tistory.com/"
+     },
+     {
+      "label": "여행 기록",
+      "url": "https://smartit4you.tistory.com/"
+     }
+    ]
    },
    {
     "body": "AI 비서 '피클'과 함께 일하고 살아가는 기록을 브런치스토리에 연재하고 있습니다.",

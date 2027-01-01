@@ -180,6 +180,13 @@ collections:
                   - {label: 내용, name: body, widget: text}
                   - {label: 링크 글자, name: linkLabel, widget: string, required: false}
                   - {label: 링크 주소, name: linkUrl, widget: string, required: false}
+                  - label: 추가 링크 목록 (두 채널 등)
+                    name: links
+                    widget: list
+                    required: false
+                    fields:
+                      - {label: 링크 글자, name: label, widget: string}
+                      - {label: 링크 주소, name: url, widget: string}
           - label: 자격·문의
             name: contact
             widget: object
